@@ -18,10 +18,10 @@ Features
 * Chatter history on every check for traceability
 * Dedicated security group for quality inspectors
 """,
-    'author': 'Zentron Labs',
-    'company': 'Zentron Labs',
-    'maintainer': 'Zentron Labs',
-    'website': 'https://www.zentronlabs.com',
+    'author': 'Cybrosys Technologies',
+    'company': 'Cybrosys Techno Solutions',
+    'maintainer': 'Cybrosys Technologies',
+    'website': 'https://www.cybrosys.com',
     'depends': ['product', 'stock', 'purchase', 'base', 'mail'],
     'data': [
         'security/quality_security.xml',

@@ -20,10 +20,10 @@ Features
 * Menu and list views for pending, approved and rejected indents
 * Access rights separated between production and warehouse users
 """,
-    'author': 'Zentron Labs',
-    'company': 'Zentron Labs',
-    'maintainer': 'Zentron Labs',
-    'website': 'https://www.zentronlabs.com',
+    'author': 'Cybrosys Technologies',
+    'company': 'Cybrosys Techno Solutions',
+    'maintainer': 'Cybrosys Technologies',
+    'website': 'https://www.cybrosys.com',
     'depends': ['stock', 'mrp'],
     'data': [
         'security/ir.model.access.csv',

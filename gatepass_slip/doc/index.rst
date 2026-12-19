@@ -36,7 +36,7 @@ The gate pass list is available under **Inventory > Operations > Gate Pass**.
 Support
 =======
 
-Zentron Labs - https://www.zentronlabs.com
+Cybrosys Technologies - https://www.cybrosys.com
 
 Please include your Odoo version, the exact steps to reproduce and the full
 traceback when reporting an issue.

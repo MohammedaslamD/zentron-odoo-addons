@@ -61,7 +61,7 @@ standard inventory groups. Assign it under **Settings > Users**.
 Support
 =======
 
-Zentron Labs - https://www.zentronlabs.com
+Cybrosys Technologies - https://www.cybrosys.com
 
 Please include your Odoo version, the exact steps to reproduce and the full
 traceback when reporting an issue.

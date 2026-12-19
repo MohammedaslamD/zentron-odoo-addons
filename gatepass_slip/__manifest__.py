@@ -18,10 +18,10 @@ Features
 * PDF report ready to hand to the gatekeeper
 * Works with the standard Inventory delivery flow
 """,
-    'author': 'Zentron Labs',
-    'company': 'Zentron Labs',
-    'maintainer': 'Zentron Labs',
-    'website': 'https://www.zentronlabs.com',
+    'author': 'Cybrosys Technologies',
+    'company': 'Cybrosys Techno Solutions',
+    'maintainer': 'Cybrosys Technologies',
+    'website': 'https://www.cybrosys.com',
     'depends': ['base', 'stock'],
     'data': [
         'security/ir.model.access.csv',
