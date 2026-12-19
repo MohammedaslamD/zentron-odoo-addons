@@ -1,0 +1,334 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- ################# Quality Measures ################# -->
+
+        <record id="quality_measure_tree" model="ir.ui.view">
+            <field name="name">quality.measure.list</field>
+            <field name="model">quality.measure</field>
+            <field name="arch" type="xml">
+                <list string="Quality Measures">
+                    <field name="name"/>
+                    <field name="product_id"/>
+                    <field name="type"/>
+                    <field name="quantity_min"/>
+                    <field name="quantity_max"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="quality_measure_form_view" model="ir.ui.view">
+            <field name="name">quality.measure.form</field>
+            <field name="model">quality.measure</field>
+            <field name="arch" type="xml">
+                <form string="Quality Measure">
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="toggle_active" type="object" class="oe_stat_button" icon="fa-archive">
+                                <field name="active" widget="boolean_button" options='{"terminology": "archive"}'/>
+                            </button>
+                        </div>
+                        <div class="oe_title">
+                            <label for="name" string="Test"/>
+                            <h3><field name="name" placeholder="Name"/></h3>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="product_id"/>
+                                <field name="type"/>
+                            </group>
+                            <group>
+                                <field name="quantity_min" invisible="1" groups="['quality_assurance.group_quality_user']"/>
+                                <field name="quantity_max" invisible="1" groups="['quality_assurance.group_quality_user']"/>
+                            </group>
+                        </group>
+                        <group>
+                            <field name="trigger_time"/>
+                        </group>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="quality_measure_view_search" model="ir.ui.view">
+            <field name="name">quality.measure.search</field>
+            <field name="model">quality.measure</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="product_id"/>
+                    <group expand="0" string="Group By">
+                        <filter string="Product" name="group_by_product_id" domain="[]" context="{'group_by':'product_id'}"/>
+                        <filter string="Type" name="group_by_type" domain="[]" context="{'group_by':'type'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="quality_measure_action">
+            <field name="name">Quality Measure</field>
+            <field name="res_model">quality.measure</field>
+            <field name="view_mode">list,form,kanban</field>
+            <field name="search_view_id" ref="quality_measure_view_search"/>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Click here to add a new Quality Measure
+                </p>
+            </field>
+        </record>
+
+        <menuitem id="menu_quality_root" name="Quality" sequence="10" action="quality_measure_action" groups="group_quality_manager"/>
+
+        <menuitem id="menu_quality_config_settings" name="Configuration" parent="menu_quality_root"
+            sequence="100" groups="group_quality_manager"/>
+
+        <menuitem id="menu_quality_measure" name="Quality Measures" parent="menu_quality_config_settings" action="quality_measure_action"/>
+
+        <!-- ################# Quality Alerts ################# -->
+
+        <menuitem id="menu_quality_assurance" name="Quality Control" parent="menu_quality_root"/>
+
+        <record id="quality_alert_tree" model="ir.ui.view">         
+            <field name="name">quality.alert.list</field>
+            <field name="model">quality.alert</field>
+            <field name="arch" type="xml">
+                <list string="Quality Alerts">
+                    <field name="name"/>
+                    <field name="product_id"/>
+                    <field name="origin"/>
+                    <field name="date"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="quality_alert_form_view" model="ir.ui.view">
+            <field name="name">quality.alert.form</field>
+            <field name="model">quality.alert</field>
+            <field name="arch" type="xml">
+                <form string="Quality Alert">
+                    <sheet>
+                        <!-- <div class="oe_title">
+                            <label for="name" string="Alert"/>
+                            <h3><field name="name" placeholder="Name"/></h3>
+                        </div> -->
+                        <group>
+                            <field name="title"/>
+                            <field name="product_id"/>
+                            <field name="lot"/>
+                            <field name="work_center"/>
+                            <field name="root_cause"/>
+                            <field name="team"/>
+                            <field name="responsible_id"/>
+                            <field name="priority"/>
+                        </group>
+                        <notebook>
+                          <page string ="Description" >
+                            <field name="description"/>
+                           </page> 
+                           <page string ="Corrective Actions" >
+                            <field name="description"/>
+                           </page>
+                           <page string ="Preventive Actions" >
+                            <field name="description"/>
+                           </page>
+                           <page string ="Miscellaneous" >
+                            <field name="description"/>
+                           </page>
+                        </notebook>
+                    </sheet>
+                    <!-- <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div> -->
+                </form>
+            </field>
+        </record>
+
+        <record id="quality_alert_view_search" model="ir.ui.view">
+            <field name="name">quality.alert.search</field>
+            <field name="model">quality.alert</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="product_id"/>
+                    <group expand="0" string="Group By">
+                        <filter string="Product" name="group_by_product_id" domain="[]" context="{'group_by':'product_id'}"/>
+                        <filter string="Origin" name="group_by_origin" domain="[]" context="{'group_by':'origin'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="quality_alert_action">
+            <field name="name">Quality Alert</field>
+            <field name="res_model">quality.alert</field>
+            <field name="view_mode">list,form,kanban</field>
+            <field name="search_view_id" ref="quality_alert_view_search"/>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Click here to add a new Quality Alert
+                </p>
+            </field>
+        </record>
+
+        <menuitem id="menu_quality_alerts" name="Quality Alerts" parent="menu_quality_assurance" action="quality_alert_action"/>
+                    
+                   
+        <!-- ################# Quality Checks ################# -->
+
+        <record id="quality_check_tree" model="ir.ui.view">
+            <field name="name">quality.check.list</field>
+            <field name="model">quality.check</field>
+            <field name="arch" type="xml">
+                <list string="Quality Checks">
+                    <field name="name"/>
+                    <field name="product_id"/>
+                    <field name="picking_id"/>
+                    <field name="accepted_quantity"/>
+                    <field name="rejected_quantity"/>
+                    <field name="acceptance"/>
+                    <field name="check_date"/>
+                    <field name="inspected_by"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="quality_check_form_view" model="ir.ui.view">
+            <field name="name">quality.check.form</field>
+            <field name="model">quality.check</field>
+            <field name="arch" type="xml">
+                <form string="Quality Check">
+                   <header>
+                        
+                        <button name="action_pass" type="object" string="Pass" class="btn-primary" 
+                                invisible="not (status == 'to_do')"/>
+                        <button name="action_fail" type="object" string="Fail" class="btn-danger" 
+                                invisible="not (status == 'to_do')"/>
+                        <button name="action_create_alert" type="object" string="Create Alert" class="btn-warning" 
+                                invisible="not (status in ['passed', 'failed'])"/>
+                        <field name="status" widget="statusbar" statusbar_visible="True"/>
+                   </header>
+                    <sheet>
+                        <!-- <div class="oe_title">
+                            <label for="name" string="Check"/>
+                            <h3><field name="name" placeholder="Name"/></h3>
+                        </div> -->
+                        <group>
+                            <field name="product_id"/>
+                            <field name="control_per"/>
+                            <field name="product_line"/> 
+                            <field name="type"/>
+                            <field name="team"/>
+                        </group>
+                        <notebook>
+                            <page string="Approvals">
+                                <group>
+                                    <field name="product_id"/>
+                                    <field name="picking_id"/>
+                                    <field name="accepted_quantity"/>
+                                    <field name="rejected_quantity"/>
+                                    <field name="acceptance"/>
+                                    <field name="check_date"/>
+                                    <field name="inspected_by"/>
+                                    <field name="remarks"/>
+                                </group>
+                            </page>
+                            <page string="Drawing Dimension">
+                                    <field name="dimensions_ids">
+                                        <list editable="bottom">
+                                            <field name="drawing_dimension"/>
+                                            <field name="tolerance_plus"/>
+                                            <field name="tolerance_minus"/>
+                                            <field name="part_dimension_1"/>
+                                            <field name="part_dimension_2"/>
+                                            <field name="part_dimension_3"/>
+                                            <field name="part_dimension_4"/>
+                                            <field name="part_dimension_5"/>
+                                        </list>
+                                    </field>
+                            </page>
+                            <page string="Notes">
+                                <group>
+                                    <field name="instructions"/>
+                                    <field name="notes"/>
+                                </group>
+                            </page>
+                        </notebook>
+                        <!-- <footer>
+                            <button string="Pass" type="object" name="action_pass_check" class="btn-primary"/>
+                            <button string="Fail" type="object" name="action_fail_check" class="btn-danger"/>
+                        </footer> -->
+                    </sheet>
+                    <!-- <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div> -->
+                </form>
+            </field>
+        </record>
+
+        <record id="quality_check_view_search" model="ir.ui.view">
+            <field name="name">quality.check.search</field>
+            <field name="model">quality.check</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="product_id"/>
+                    <field name="picking_id"/>
+                    <group expand="0" string="Group By">
+                        <filter string="Product" name="group_by_product" domain="[]" context="{'group_by':'product_id'}"/>
+                        <filter string="Acceptance" name="group_by_acceptance" domain="[]" context="{'group_by':'acceptance'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+         <!-- Action to Open Quality Checks -->
+        <record id="quality_check_action" model="ir.actions.act_window">
+            <field name="name">Quality Checks</field>
+            <field name="res_model">quality.check</field>
+            <field name="view_mode">list,form,kanban</field>
+            <field name="domain">[]</field>
+        </record>
+
+         <!-- Menu Item for Quality Checks -->
+        <!-- <menuitem id="menu_quality_check" name="Quality Checks" parent="menu_quality_assurance" action="action_open_quality_checks"/> -->
+         <menuitem id="menu_quality_checks" name="Quality Checks" parent="menu_quality_assurance" action="quality_check_action"/>
+        <record id="view_purchase_order_line_tree" model="ir.ui.view">
+            <field name="name">purchase.order.line.list</field>
+            <field name="model">purchase.order.line</field>
+            <field name="arch" type="xml">
+                <list string="Purchase Order Products">
+                    <field name="product_id"/>
+                    <field name="product_qty"/>
+                    <!-- <button name="action_view_purchase_order_products" type="object" string="View Purchase Order Products"/> -->
+                </list>
+            </field>
+        </record>
+
+        <!-- quality_check_wizard_views.xml -->
+
+        <record id="view_quality_check_wizard" model="ir.ui.view">
+            <field name="name">quality.check.wizard.form</field>
+            <field name="model">quality.check.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Quality Check">
+                    <group>
+                        <field name="purchase_order_id" readonly="1"/>
+                        <field name="product_ids" widget="many2many_tags"/>
+                    </group>
+                    <footer>
+                        <button string="Create Quality Checks" type="object" name="create_quality_checks" class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,25 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Odoo runtime / data
+*.log
+*.pid
+*.sqlite
+*.db
+filestore/
+odoo.conf
+*.conf
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Environments
+.env
+venv/
+.venv/
+env/

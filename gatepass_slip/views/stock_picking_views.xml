@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Setting the paper format -->
+    <record id="paperformat_gatepass" model="report.paperformat">
+        <field name="name">Gate Pass</field>
+        <field name="default" eval="True"/>
+        <field name="format">custom</field>
+        <field name="page_height">150</field>
+        <field name="page_width">240</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">40</field>
+        <field name="margin_bottom">5</field>
+        <field name="margin_left">5</field>
+        <field name="margin_right">5</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">40</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <!-- Generate the PDF report -->
+    <record id="action_generate_gatepass" model="ir.actions.report">
+        <field name="name">Gate Pass</field>
+        <field name="model">gatepass.slip</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">gatepass_slip.report_gatepass_slip</field>
+        <field name="report_file">gatepass_slip.report_gatepass_slip</field>
+        <field name="paperformat_id" ref="paperformat_gatepass"/>
+        <field name="binding_model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Delivery Challan Report -->
+    <record id="action_generate_delivery_challan" model="ir.actions.report">
+        <field name="name">Delivery Challan</field>
+        <field name="model">gatepass.slip</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">gatepass_slip.report_delivery_challan</field>
+        <field name="report_file">gatepass_slip.report_delivery_challan</field>
+        <field name="paperformat_id" ref="paperformat_gatepass"/>
+        <field name="binding_model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- List view for gatepass.slip.line -->
+    <record id="view_gatepass_slip_line_list" model="ir.ui.view">
+        <field name="name">gatepass.slip.line.list</field>
+        <field name="model">gatepass.slip.line</field>
+        <field name="arch" type="xml">
+            <list string="Gatepass Slip Lines">
+                <field name="product_id"/>
+                <field name="quantity"/>
+                <field name="uom_id"/>
+                <field name="source_location"/>
+                <field name="destination_location"/>
+                <field name="remarks"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form view for gatepass.slip.line -->
+    <record id="view_gatepass_slip_line_form" model="ir.ui.view">
+        <field name="name">gatepass.slip.line.form</field>
+        <field name="model">gatepass.slip.line</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="product_id"/>
+                        <field name="quantity"/>
+                        <field name="uom_id"/>
+                        <field name="source_location"/>
+                        <field name="destination_location"/>
+                        <field name="remarks"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Form view for gatepass.slip -->
+    <record id="view_gatepass_slip_form" model="ir.ui.view">
+        <field name="name">gatepass.slip.form</field>
+        <field name="model">gatepass.slip</field>
+        <field name="arch" type="xml">
+        <form string="Gatepass Slip">
+        <header>
+            <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,cancelled"/>
+            
+            <button name="action_confirm" type="object" string="Confirm" class="btn-primary"
+                    invisible="state != 'draft'" />
+            
+            <button name="action_set_to_draft" type="object" string="Set to Draft" class="btn-secondary"
+                    invisible="state != 'confirmed'" />
+            
+            <button name="action_cancel" type="object" string="Cancel" class="btn-danger"
+                    invisible="state == 'cancelled'" />
+            
+            <button name="print_gatepass" type="object" string="Print Gatepass" class="btn-secondary"
+                    invisible="state == 'cancelled'" />
+            
+            <button name="print_delivery_challan" type="object" string="Print Delivery Challan" class="btn-secondary"
+                    invisible="state == 'cancelled'" />
+        </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" readonly="1"/>
+                            <field name="partner_id"/>
+                            <field name="responsible_id"/>
+                            <field name="date"/>
+                            <field name="picking_type"/>
+                            <field name="return_type"/>
+                            <field name="created_by_id" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="vehicle_no"/>
+                            <field name="driver_name"/>
+                            <field name="reason"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Products">
+                            <field name="product_lines">
+                                <list editable="bottom">
+                                    <field name="product_id"/>
+                                    <field name="quantity"/>
+                                    <field name="uom_id"/>
+                                    <field name="source_location"/>
+                                    <field name="destination_location"/>
+                                    <field name="remarks"/>
+                                </list>
+                                <form>
+                                    <field name="product_id"/>
+                                    <field name="quantity"/>
+                                    <field name="uom_id"/>
+                                    <field name="source_location"/>
+                                    <field name="destination_location"/>
+                                    <field name="remarks"/>
+                                </form>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+             </form>
+        </field>
+    </record>
+
+    <!-- List view for gatepass.slip -->
+    <record id="view_gatepass_slip_list" model="ir.ui.view">
+        <field name="name">gatepass.slip.list</field>
+        <field name="model">gatepass.slip</field>
+        <field name="arch" type="xml">
+            <list string="Gatepass Slips">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="partner_id"/>
+                <field name="vehicle_no"/>
+                <field name="driver_name"/>
+                <field name="picking_type"/>
+                <field name="return_type"/>
+                <field name="reason"/>
+                <field name="responsible_id"/>
+                <field name="created_by_id"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Action for gatepass.slip -->
+    <record id="action_gatepass_slip" model="ir.actions.act_window">
+        <field name="name">Gatepass Slips</field>
+        <field name="res_model">gatepass.slip</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p>
+                Manage and track gate passes for incoming and outgoing stock movements.
+            </p>
+        </field>
+    </record>
+
+    <!-- Menu for gatepass.slip -->
+    <menuitem id="menu_gatepass_root" name="Gatepass" sequence="1"/>
+    <menuitem id="menu_gatepass_slip" name="Gatepass Slips" parent="menu_gatepass_root" action="action_gatepass_slip" sequence="1"/>
+</odoo>

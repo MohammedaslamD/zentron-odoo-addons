@@ -1,0 +1,15 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+quality_measure_all,quality.measure,quality_assurance.model_quality_measure,base.group_user,1,1,1,1
+quality_measure_user,quality.measure,quality_assurance.model_quality_measure,quality_assurance.group_quality_user,1,1,1,1
+quality_measure_manager,quality.measure,quality_assurance.model_quality_measure,quality_assurance.group_quality_manager,1,1,1,1
+quality_alert_stock,quality.alert,quality_assurance.model_quality_alert,stock.group_stock_user,1,1,1,1
+quality_alert_user,quality.alert,quality_assurance.model_quality_alert,quality_assurance.group_quality_user,1,1,1,1
+quality_alert_manager,quality.alert,quality_assurance.model_quality_alert,quality_assurance.group_quality_manager,1,1,1,1
+quality_test_stock,quality.test,quality_assurance.model_quality_test,stock.group_stock_user,1,1,1,1
+quality_test_user,quality.test,quality_assurance.model_quality_test,quality_assurance.group_quality_user,1,1,1,1
+quality_test_manager,quality.test,quality_assurance.model_quality_test,quality_assurance.group_quality_manager,1,1,1,1
+quality_check_all,quality.check,quality_assurance.model_quality_check,base.group_user,1,1,1,1
+quality_check_user,quality.check,quality_assurance.model_quality_check,quality_assurance.group_quality_user,1,1,1,1
+quality_check_manager,quality.check,quality_assurance.model_quality_check,quality_assurance.group_quality_manager,1,1,1,1
+access_quality_dimension,access_quality_dimension,model_quality_dimension,,1,1,1,1
+access_quality_check_wizard,access_quality_check_wizard,model_quality_check_wizard,,1,1,1,1

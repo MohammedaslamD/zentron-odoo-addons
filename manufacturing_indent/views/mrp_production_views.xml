@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <!-- MRP Indent Form View -->
+        <record id="view_mrp_indent_indent_form" model="ir.ui.view">
+            <field name="name">mrp.indent.form</field>
+            <field name="model">mrp.indent</field>
+            <field name="arch" type="xml">
+                <form string="Indents">
+                    <header>
+                        <group>
+                                <button name="mrp_indent_confirm" string="Confirm" type="object"
+                                        class="oe_highlight" 
+                                        invisible="1" />  <!-- Control visibility with logic in the method -->
+
+                                <button name="action_assign" string="Approve" type="object"
+                                        class="oe_highlight" 
+                                        groups="stock.group_stock_manager"
+                                        invisible="1" />  <!-- Control visibility with logic in the method -->
+
+                                <button name="mrp_indent_inprogress" string="Approve" type="object"
+                                        class="oe_highlight" 
+                                        groups="stock.group_stock_user"
+                                        invisible="1" />  <!-- Control visibility with logic in the method -->
+
+                                <button name="indent_reject" string="Reject" type="object"
+                                        groups="mrp.group_mrp_user,mrp.group_mrp_manager,stock.group_stock_manager"
+                                        invisible="1" />  <!-- Control visibility with logic in the method -->
+
+                                <button name="indent_transfer" string="Ready To Transfer" type="object"
+                                        class="oe_highlight" 
+                                        groups="stock.group_stock_manager"
+                                        invisible="1" />  <!-- Control visibility with logic in the method -->
+
+                                <button name="indent_transfer_move_confirm" string="Confirm Transfer" type="object"
+                                        class="oe_highlight" 
+                                        groups="stock.group_stock_manager"
+                                        invisible="1" />  <!-- Control visibility with logic in the method -->
+                        </group>
+    
+    <field name="state" widget="statusbar"
+           statusbar_visible="draft,waiting_approval,inprogress,move_created,done"
+           statusbar_colors='{"reject":"danger"}'/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1><field name="name" readonly="1"/></h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="requirement"/>
+                                <field name="issued_by"/>
+                                <field name="company_id" groups="base.group_multi_company"/>
+                            </group>
+                            <group>
+                                <field name="indent_date"/>
+                                <field name="required_date"/>
+                                <field name="issued_date"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Products" invisible="1" groups="item_for_mrp">
+                                <field name="product_lines">
+                                    <list string="Products">
+                                        <field name="sequence" widget="handle"/>
+                                        <field name="product_id"/>
+                                        <field name="product_uom_qty" sum="Total Qty"/>
+                                        <field name="product_uom" string="Unit" groups="product.group_uom"/>
+                                        <field name="location_id"/>
+                                        <field name="location_dest_id"/>
+                                        <field name="name"/>
+                                    </list>
+                                    <form>
+                                        <group>
+                                            <group>
+                                                <field name="product_id" groups="base.group_user"/>
+                                                <field name="original_product_id"/>
+                                                <div>
+                                                    <field name="product_uom_qty"/>
+                                                    <field name="product_uom" groups="product.group_uom"/>
+                                                </div>
+                                            </group>
+                                            <group>
+                                                <field name="location_id"/>
+                                                <field name="location_dest_id"/>
+                                            </group>
+                                        </group>
+                                        <group>
+                                            <field name="purpose"/>
+                                            <field name="name"/>
+                                        </group>
+                                    </form>
+                                </field>
+                            </page>
+
+                            <page string="Moves">
+                                <field name="move_lines">
+                                    <list string="Stock Moves">
+                                        <field name="product_id"/>
+                                        <field name="name"/>
+                                        <field name="product_uom_qty"/>
+                                        <field name="product_uom" groups="product.group_uom"/>
+                                        <field name="location_id"/>
+                                        <field name="location_dest_id"/>
+                                        <field name="state" invisible="1"/>
+                                    </list>
+                                </field>
+                            </page>
+
+                            <page string="Other Info">
+                                <group>
+                                    <field name="origin" readonly="1"/>
+                                    <field name="item_for" readonly="1"/>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- MRP Indent List View -->
+        <record id="view_mrp_indent_indent_tree" model="ir.ui.view">
+            <field name="name">mrp.indent.tree</field>
+            <field name="model">mrp.indent</field>
+            <field name="arch" type="xml">
+                <list string="Indents">
+                    <field name="name"/>
+                    <field name="indent_date"/>
+                    <field name="required_date"/>
+                    <field name="state" decoration-danger="requirement == '2' and state in ('waiting_approval','inprogress')"
+                          decoration-muted="state == 'draft'"
+                          decoration-info="state == 'waiting_approval'"
+                          decoration-success="state == 'inprogress'"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Window Action -->
+        <record id="menu_mrp_indent_indent" model="ir.actions.act_window">
+            <field name="name">Indents</field>
+            <field name="res_model">mrp.indent</field>
+            <field name="view_mode">list,form</field>
+            <field name="domain">[('state', 'in', ('draft','waiting_approval','inprogress','move_created','done','reject'))]</field>
+            <field name="view_ids" eval="[(5, 0, 0),
+                (0, 0, {'view_mode': 'list', 'view_id': ref('view_mrp_indent_indent_tree')}),
+                (0, 0, {'view_mode': 'form', 'view_id': ref('view_mrp_indent_indent_form')})]"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first indent
+                </p>
+            </field>
+        </record>
+
+        <!-- Menu Structure -->
+        <menuitem id="menu_mrp_indent_main" name="Indents"
+                  parent="mrp.menu_mrp_root" sequence="10" groups="mrp.group_mrp_user"/>
+        <menuitem action="menu_mrp_indent_indent"
+                  id="menu_mrp_production_order_indent_action" name="Indents"
+                  parent="menu_mrp_indent_main" sequence="1"/>
+
+    </data>
+</odoo>
